@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { profile, publicFile } from '@/lib/portfolio';
 import './globals.css';
+import './qualifications.css';
 
 const plex = localFont({
   src: [

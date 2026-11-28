@@ -1,0 +1,100 @@
+.qualifications {
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.qual-block {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(1.3rem, 5vw, 6rem);
+}
+.qual-block + .qual-block {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--edge);
+}
+.qual-block header h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #302842;
+}
+.qual-block header p {
+  margin-top: 0.65rem;
+  max-width: 30rem;
+  color: var(--muted);
+}
+.skills-list,
+.languages-list,
+.courses-list {
+  display: grid;
+  gap: 1rem;
+}
+.skills-list dt,
+.languages-list dt,
+.courses-list h3 {
+  font-weight: 600;
+}
+.skills-list dd ul,
+.courses-list ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22em 0.7em;
+}
+.skills-list dd ul {
+  justify-content: flex-end;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.skills-list li,
+.courses-list li {
+  font-size: 0.96em;
+}
+.skills-list li + li::before {
+  content: '·';
+  color: #81758c;
+  margin-right: 0.7em;
+}
+.courses-list li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+}
+.courses-list li:not(:last-child)::after {
+  content: '؛';
+  color: #81758c;
+}
+.courses-list small {
+  font-size: 0.79em;
+  color: #65596d;
+}
+.qualifications dd,
+.qualifications ul {
+  color: #514a5b;
+}
+@media (max-width: 700px) {
+  .qual-block {
+    grid-template-columns: 1fr;
+  }
+  .qual-block + .qual-block {
+    margin-top: 1.8rem;
+    padding-top: 1.5rem;
+  }
+  .qualifications .skills-list {
+    gap: 0.8rem;
+  }
+}
+@media (max-width: 380px) {
+  .main-nav {
+    gap: 1.2rem;
+  }
+}
+.other-profiles {
+  margin-top: 0.7rem;
+  color: #d6cddd;
+  font-size: 0.86rem;
+}
+.other-profiles summary {
+  list-style: revert;
+  cursor: pointer;
+}
+.other-profiles .footer-links {
+  flex-wrap: wrap;
+}

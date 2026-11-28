@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { contactLink, cvFile, profile } from '@/lib/portfolio';
+import { contactLink, cvFile, otherProfiles, profile } from '@/lib/portfolio';
 import { Icon } from './icon';
 
 export function Header() {
@@ -21,6 +21,7 @@ export function Header() {
           <nav aria-label="التنقّل الرئيسي" className="main-nav">
             <Link href="/#projects">الأعمال</Link>
             <Link href="/#about">المسار</Link>
+            <Link href="/#skills">المهارات</Link>
             <Link href="/#contact">التواصل</Link>
           </nav>
           <a className="header-cv" href={cvFile} download>
@@ -51,6 +52,16 @@ export function Footer() {
               <a href={profile.whatsapp}>واتساب ↗</a>
               <a href={profile.telegram}>تلغرام ↗</a>
             </div>
+            <details className="other-profiles">
+              <summary>حسابات أخرى</summary>
+              <div className="footer-links">
+                {otherProfiles.map((item) => (
+                  <a key={item.url} href={item.url}>
+                    {item.name}
+                  </a>
+                ))}
+              </div>
+            </details>
           </div>
         </div>
         <div className="colophon">

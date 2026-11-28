@@ -3,7 +3,8 @@ import Image from 'next/image';
 import { Header, Footer } from '@/components/site-frame';
 import { WorkIndex } from '@/components/work-index';
 import { Icon } from '@/components/icon';
-import { contactLink, education, profile, projects, publicFile, skills } from '@/lib/portfolio';
+import { contactLink, education, profile, projects, publicFile } from '@/lib/portfolio';
+import { CourseList, LanguageList, SkillList } from '@/components/qualifications';
 
 export default function Home() {
   return (
@@ -77,7 +78,9 @@ export default function Home() {
               <div className="education-list">
                 {education.map((item) => (
                   <article key={item.program}>
-                    <p className="edu-date">{item.period}</p>
+                    <p className="edu-date">
+                      <bdi dir={/^\d/.test(item.period) ? 'ltr' : 'rtl'}>{item.period}</bdi>
+                    </p>
                     <div>
                       <h3>{item.program}</h3>
                       <p>{item.place}</p>
@@ -86,17 +89,29 @@ export default function Home() {
                   </article>
                 ))}
               </div>
-              <details className="skill-details">
-                <summary>التقنيات التي أستخدمها وأدرسها</summary>
-                <dl>
-                  {skills.map((item) => (
-                    <div key={item.group}>
-                      <dt>{item.group}</dt>
-                      <dd dir="ltr">{item.tools.join(' · ')}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </details>
+            </div>
+          </div>
+        </section>
+        <section id="skills" aria-labelledby="skills-title" className="qualifications">
+          <div className="wrap">
+            <div className="qual-block">
+              <header>
+                <h2 id="skills-title">المهارات ولغات البرمجة</h2>
+                <p>التقنيات التي أستخدمها في مشاريعي أو درستها ضمن مساري في هندسة البرمجيات.</p>
+              </header>
+              <SkillList />
+            </div>
+            <div id="certificates" className="qual-block">
+              <header>
+                <h2>الدورات والتدريب</h2>
+              </header>
+              <CourseList />
+            </div>
+            <div className="qual-block">
+              <header>
+                <h2>اللغات</h2>
+              </header>
+              <LanguageList />
             </div>
           </div>
         </section>

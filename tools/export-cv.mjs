@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { readFile, mkdir, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '/Software-Engineer';
+import { basePath as base } from './hosting.mjs';
 const root = path.resolve('out');
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -11,6 +11,7 @@ const types = {
   '.css': 'text/css',
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
 };
 const server = createServer(async (req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -42,6 +43,9 @@ try {
   await page.emulateMedia({ media: 'print' });
   await page.evaluate(() => document.fonts.ready);
   await page.locator('.resume-sheet').waitFor();
+  await page
+    .locator('.resume-sheet img')
+    .evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
   await mkdir('public/downloads', { recursive: true });
   await page.pdf({
     path: 'public/downloads/Yasser-Al-Saman-CV.pdf',

@@ -5,13 +5,19 @@ export const profile = {
   github: 'https://github.com/Yasseralsaman',
   whatsapp: 'https://wa.me/967784888066',
   telegram: 'https://t.me/S88_Y',
-  site: 'https://yasseralsaman.github.io/Software-Engineer',
+  site: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://yasseralsaman.github.io/Software-Engineer',
 } as const;
 
 export const publicFile = (file: string) =>
   `${process.env.NEXT_PUBLIC_BASE_PATH ?? '/Software-Engineer'}/${file}`;
 export const cvFile = publicFile('downloads/Yasser-Al-Saman-CV.pdf');
 export const contactLink = `mailto:${profile.email}`;
+export const otherProfiles = [
+  { name: 'إنستغرام', url: 'https://www.instagram.com/i2_8u' },
+  { name: 'فيسبوك', url: 'https://www.facebook.com/share/1AvpAZfAjd/' },
+  { name: 'X', url: 'https://x.com/776468641y' },
+  { name: 'Pinterest', url: 'https://pin.it/3lHsz9ydt' },
+];
 export const categories = ['الكل', 'تطوير الويب', 'الأتمتة', 'التوثيق'] as const;
 export type Category = (typeof categories)[number];
 
@@ -21,6 +27,7 @@ export type Project = {
   category: Exclude<Category, 'الكل'>;
   subtitle: string;
   summary: string;
+  cvSummary: string;
   role: string;
   stack: string[];
   repo: string;
@@ -39,6 +46,8 @@ export const projects: Project[] = [
     subtitle: 'واجهة عربية لخدمات الاستضافة',
     summary: 'من مقارنة خطط الاستضافة إلى فتح الحساب: موقع متعدد الصفحات يوضّح للزائر أين يذهب في كل خطوة.',
     role: 'تطوير واجهات الويب',
+    cvSummary:
+      'طوّرت موقعًا عربيًا متعدد الصفحات لخدمات الاستضافة. تعرض صفحة الخدمات الخطط جنبًا إلى جنب على الحاسوب وفي عمود واحد على الهاتف، مع صفحات مستقلة للتواصل والدخول وإنشاء الحساب.',
     stack: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
     repo: `${profile.github}/ServerPlus`,
     live: 'https://yasseralsaman.github.io/ServerPlus/',
@@ -56,6 +65,8 @@ export const projects: Project[] = [
     subtitle: 'ملف مهني مبني بمكوّنات React',
     summary: 'موقع عربي يربط كل مشروع بقراراته وشيفرته، ويولّد الصفحات مسبقًا بدل انتظار خادم عند كل زيارة.',
     role: 'التصميم والتطوير',
+    cvSummary:
+      'بنيت ملف أعمال متجاوبًا يدعم العربية، مع تصفية المشاريع وصفحة مستقلة لكل دراسة. تُولَّد الصفحات مسبقًا وتُنشر تلقائيًا من GitHub، وتستخدم السيرة والموقع مصدر بيانات واحدًا.',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     repo: `${profile.github}/Software-Engineer`,
     question: 'كيف أعرض شغلي بتفاصيل كافية من غير أن تتحول الصفحة الأولى إلى سيرة طويلة؟',
@@ -72,6 +83,8 @@ export const projects: Project[] = [
     subtitle: 'تخصيص بوت واتساب مفتوح المصدر',
     summary: 'تجربة لفهم دورة الأمر داخل بوت واتساب، من استقبال الرسالة إلى تنفيذ الأمر وإدارة الجلسة.',
     role: 'تخصيص مشروع مفتوح المصدر',
+    cvSummary:
+      'خصّصت نسخة مشتقة من KnightBot-Mini لدراسة مسار أوامر بوت واتساب من استقبال الرسالة إلى تنفيذ الأمر، وإعداد التشغيل وإدارة الجلسات.',
     stack: ['Node.js', 'JavaScript', 'Baileys'],
     repo: `${profile.github}/Yasser_bot`,
     question: 'كيف أغيّر سلوك بوت قائم من دون بناء طبقة الاتصال من الصفر؟',
@@ -89,6 +102,8 @@ export const projects: Project[] = [
     summary:
       'تنظيم خطوات التحقق والمزامنة والنشر بحيث يستطيع القارئ معرفة ما تحتويه النسخة وما الذي عليه مراجعته.',
     role: 'توثيق إجراءات الإصدار',
+    cvSummary:
+      'وثّقت خطوات النشر والمزامنة والنسخ الاحتياطي. نظّمت قائمة ملفات الإصدار وقيم التحقق حتى يستطيع القارئ مراجعة محتوى النسخة وسلامة ملفاتها.',
     stack: ['Markdown', 'Git', 'Checksums'],
     repo: `${profile.github}/Managment-Codex-Releases`,
     question: 'كيف يعرف القارئ أن ملفات الإصدار التي لديه هي الملفات المقصودة؟',
@@ -104,20 +119,65 @@ export const education = [
     period: 'منذ 2024',
     program: 'بكالوريوس تقنية المعلومات',
     place: 'كلية الحاسوب · جامعة صنعاء',
-    detail: 'مسار هندسة البرمجيات، السنة الثالثة.',
+    detail: 'السنة الثالثة، مسار هندسة البرمجيات. تركيز دراسي على تطوير البرمجيات وقواعد البيانات والشبكات.',
   },
   {
     period: '2023 – 2024',
     program: 'دبلوم هندسة البرمجيات',
     place: 'أكاديمية البرمجة المتقدمة',
-    detail: 'مشروع التخرج: نظام إدارة شبكات متكامل.',
+    detail: 'تخصص تطوير الأنظمة والشبكات. مشروع التخرج: نظام إدارة شبكات متكامل.',
   },
 ];
 export const skills = [
   {
-    group: 'الويب والخادم',
-    tools: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Node.js', 'Tailwind CSS'],
+    group: 'لغات البرمجة',
+    tools: ['Python', 'C++', 'Java', 'C#', 'PHP', 'JavaScript', 'TypeScript', 'Dart', 'Assembly'],
   },
-  { group: 'الهاتف والبرمجة', tools: ['Flutter', 'Dart', 'C#'] },
-  { group: 'البيانات والأدوات', tools: ['SQL', 'Supabase', 'Git', 'Docker', 'Linux'] },
+  {
+    group: 'تطوير الويب والخادم',
+    tools: ['HTML5', 'CSS3', 'React.js', 'Next.js', 'Node.js', 'Tailwind CSS', 'Bootstrap'],
+  },
+  { group: 'الهاتف والبرمجة المرئية', tools: ['Flutter', 'Dart', 'C#', 'Visual Programming'] },
+  { group: 'البيانات والواجهات البرمجية', tools: ['SQL', 'Supabase', 'Database Design', 'API Development'] },
+  { group: 'الأنظمة والشبكات والأمن', tools: ['Linux', 'Kali Linux', 'Networking', 'Cybersecurity'] },
+  {
+    group: 'الأدوات ومنهجيات التطوير',
+    tools: ['Git', 'GitHub', 'Docker', 'GitHub Actions', 'Agile Methodologies', 'DevOps'],
+  },
+];
+
+export type TrainingCourse = { name: string; period?: string };
+export const training: { group: string; courses: TrainingCourse[] }[] = [
+  {
+    group: 'الشبكات والأمن السيبراني',
+    courses: [
+      { name: 'CCNA Security', period: '2025' },
+      { name: 'CCNA Routing & Switching', period: '2025' },
+      { name: 'CCNA CyberOps', period: '2023' },
+      { name: 'دورة Cisco الثالثة في الشبكات', period: '2026' },
+      { name: 'Kali Linux Ethical Hacking', period: '2023' },
+    ],
+  },
+  {
+    group: 'البرمجة وتطوير الأنظمة',
+    courses: [
+      { name: 'Python Professional', period: '2025' },
+      { name: 'Full Stack Web Development', period: '2024' },
+      { name: 'Database Administrator', period: '2024' },
+      { name: 'React.js' },
+      { name: 'Next.js' },
+      { name: 'Node.js' },
+      { name: 'TypeScript' },
+      { name: 'Tailwind CSS' },
+      { name: 'Flutter & Dart' },
+      { name: 'Supabase' },
+      { name: 'C# & Visual Programming' },
+    ],
+  },
+  { group: 'اللغة الإنجليزية', courses: [{ name: 'Professional English', period: '2023–2024' }] },
+];
+
+export const languages = [
+  { name: 'العربية', detail: 'لغة التواصل وكتابة المحتوى والواجهات العربية.' },
+  { name: 'الإنجليزية', detail: 'دورة Professional English لمدة 14 شهرًا.', period: '2023–2024' },
 ];
