@@ -973,3 +973,28 @@ summary:focus-visible {
     object-position: 50% 12%;
   }
 }
+
+.case-exhibit {
+  margin-block: 2rem;
+  padding: clamp(1.2rem, 3vw, 2.6rem);
+  background: #f5f3f9;
+  border-inline-start: 3px solid var(--purple);
+}
+.case-exhibit h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 700; }
+.case-exhibit > p, .case-exhibit figcaption p { margin-top: .4rem; color: var(--muted); }
+.network-stops, .release-docs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  margin-block: 1.4rem;
+}
+.network-stops li, .release-docs li { border-top: 1px solid #c7bed8; padding-top: .8rem; }
+.network-stops li > div, .release-docs a { display: flex; align-items: center; gap: .6rem; color: var(--purple); }
+.network-stops li > div { justify-content: space-between; }
+.network-stops span, .release-docs bdi { font-size: .85rem; color: var(--muted); }
+.network-stops h3, .release-docs a { font-weight: 600; }
+.release-docs a { text-decoration: underline; text-underline-offset: .25em; }
+.release-hash { display: block; overflow-wrap: anywhere; color: var(--purple); margin-block: .65rem; text-align: start; }
+@media (max-width: 650px) {
+  .network-stops, .release-docs { grid-template-columns: 1fr; }
+}

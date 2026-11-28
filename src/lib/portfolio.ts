@@ -18,7 +18,7 @@ export const otherProfiles = [
   { name: 'X', url: 'https://x.com/776468641y' },
   { name: 'Pinterest', url: 'https://pin.it/3lHsz9ydt' },
 ];
-export const categories = ['الكل', 'تطوير الويب', 'الأتمتة', 'التوثيق'] as const;
+export const categories = ['الكل', 'الشبكات', 'تطوير الويب', 'الأتمتة', 'التوثيق'] as const;
 export type Category = (typeof categories)[number];
 
 export type Project = {
@@ -30,7 +30,8 @@ export type Project = {
   cvSummary: string;
   role: string;
   stack: string[];
-  repo: string;
+  repo?: string;
+  headings?: [string, string, string];
   live?: string;
   question: string;
   decision: string;
@@ -39,6 +40,21 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'network-management',
+    title: 'نظام إدارة الشبكات',
+    category: 'الشبكات',
+    subtitle: 'مشروع تخرّج الدبلوم · تخصص تطوير الأنظمة والشبكات',
+    summary: 'كان مشروع تخرّجي في دبلوم هندسة البرمجيات نظامًا لإدارة الشبكات. هنا أضعه في سياقه الدراسي، مع رسم تعليمي يشرح كيف يعبر طلب الويب شبكةً أخرى.',
+    role: 'مشروع تخرّج الدبلوم',
+    cvSummary: 'مشروع الدبلوم في تخصص تطوير الأنظمة والشبكات بأكاديمية البرمجة المتقدمة (2023–2024).',
+    stack: [],
+    headings: ['عن المشروع', 'ما علاقة الشبكات بدراستي؟', 'ما الذي يعرضه الرسم؟'],
+    question: 'اختتمت دبلوم هندسة البرمجيات بمشروع نظام إدارة شبكات متكامل. وهو الجانب من مساري الذي يجمع اهتمامي بالبرمجة واهتمامي بكيفية اتصال الأجهزة.',
+    decision: 'درست التوجيه والتبديل وأمن الشبكات. تساعدني هذه الموضوعات على التمييز بين وظيفة البرنامج الذي يراه المستخدم ووظيفة الشبكة التي تنقل طلبه.',
+    result: 'الرسم التالي مثال تعليمي لمسار طلب ويب. ليس لقطة من النظام أو وصفًا للبنية التي نُفّذ بها؛ لم أنشر هنا شيفرة المشروع أو لقطات تشغيله.',
+    evidence: ['دبلوم هندسة البرمجيات', 'أكاديمية البرمجة المتقدمة', 'فترة الدبلوم: 2023–2024'],
+  },
   {
     slug: 'serverplus',
     title: 'ServerPlus',
@@ -96,7 +112,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'release-notes',
-    title: 'إصدارات Codex Manager',
+    title: 'توثيق إصدارات Codex Manager',
     category: 'التوثيق',
     subtitle: 'دليل إصدار وتحقّق قابل للمراجعة',
     summary:

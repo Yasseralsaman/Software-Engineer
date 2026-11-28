@@ -6,6 +6,7 @@ const required = [
   'index.html',
   'cv/index.html',
   'downloads/Yasser-Al-Saman-CV.pdf',
+  'projects/network-management/index.html',
   'projects/serverplus/index.html',
   'projects/portfolio/index.html',
   'projects/yasser-bot/index.html',
@@ -34,4 +35,11 @@ for (const entry of ['index.html', 'cv/index.html']) {
     throw Error(`Inconsistent contact in ${entry}`);
   portfolioMail = match[1];
 }
+const networkPage = await readFile(path.join(root, 'projects/network-management/index.html'), 'utf8');
+if (!networkPage.includes('id="packet-path"') || networkPage.includes('الشيفرة على GitHub'))
+  throw Error('Academic project must show the educational diagram without a source-code claim');
+const releasePage = await readFile(path.join(root, 'projects/release-notes/index.html'), 'utf8');
+for (const name of ['DEPLOYMENT.ar.md', 'RELEASE-MANIFEST.txt', 'RELEASE-CHECKSUMS.txt'])
+  if (!new RegExp('href="https://github.com/[^" ]+/blob/[a-f0-9]{40}/' + name.replaceAll('.', '[.]') + '"').test(releasePage))
+    throw Error('Missing pinned release document: ' + name);
 console.log('Verified public routes, contact links and PDF-only downloads.');

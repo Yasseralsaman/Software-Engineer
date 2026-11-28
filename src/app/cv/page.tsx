@@ -34,7 +34,7 @@ export default function Resume() {
                 {profile.latinName}
               </p>
               <h1 id="cv-name">{profile.name}</h1>
-              <p className="cv-role">مطوّر ويب وتطبيقات هاتف · طالب هندسة البرمجيات</p>
+              <p className="cv-role">شبكات الحاسوب وتطوير البرمجيات · طالب تقنية معلومات</p>
               <p className="cv-city">صنعاء، اليمن</p>
             </div>
             <Image
@@ -61,9 +61,8 @@ export default function Resume() {
           <section className="cv-section">
             <h2>الملف المهني</h2>
             <p>
-              طالب سنة ثالثة في كلية الحاسوب بجامعة صنعاء. أبني واجهات عربية متجاوبة، وأطوّر تطبيقات الهاتف
-              باستخدام Flutter وDart. تجمع دراستي بين تطوير البرمجيات وقواعد البيانات والشبكات والأمن
-              السيبراني، وأوثّق قرارات التنفيذ في مشاريعي المنشورة.
+              أدرس تقنية المعلومات بجامعة صنعاء، مسار هندسة البرمجيات. يجمع عملي الدراسي بين إدارة الشبكات
+              وتطوير البرمجيات. أبني واجهات عربية للويب والهاتف، وأوثّق إجراءات نشر البرمجيات والتحقق من ملفاتها.
             </p>
           </section>
           <section className="cv-section">
@@ -72,15 +71,17 @@ export default function Resume() {
               {projects.map((project) => (
                 <div className="cv-project" key={project.slug}>
                   <h3>
-                    <a href={project.repo}>
+                    <a href={project.repo ?? `${profile.site}/projects/${project.slug}/`}>
                       <bdi>{project.title}</bdi>
                     </a>{' '}
                     <span>· {project.role}</span>
                   </h3>
                   <p>{project.cvSummary}</p>
-                  <p className="cv-stack" dir="ltr" lang="en">
-                    {project.stack.join('  /  ')}
-                  </p>
+                  {project.stack.length > 0 && (
+                    <p className="cv-stack" dir="ltr" lang="en">
+                      {project.stack.join('  /  ')}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>

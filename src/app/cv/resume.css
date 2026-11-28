@@ -265,6 +265,15 @@
     box-shadow: none;
     print-color-adjust: exact;
   }
+  .resume-leaf:first-child {
+    padding-block: 10mm 6mm;
+  }
+  .resume-leaf:first-child .cv-section {
+    margin-top: 3mm;
+  }
+  .resume-leaf:first-child .cv-project + .cv-project {
+    margin-top: 2mm;
+  }
   .resume-leaf + .resume-leaf {
     margin: 0;
     break-before: page;

@@ -87,6 +87,7 @@ export function WorkIndex({ items }: { items: Project[] }) {
                 <div className={`row-icon kind-${project.slug}`}>
                   <Icon
                     name={
+                      project.category === 'الشبكات' ? 'router' :
                       project.slug === 'portfolio' ? 'code' : project.slug === 'yasser-bot' ? 'fork' : 'book'
                     }
                     width="23"

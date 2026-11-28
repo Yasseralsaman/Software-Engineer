@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { Header, Footer } from '@/components/site-frame';
 import { WorkIndex } from '@/components/work-index';
 import { Icon } from '@/components/icon';
-import { contactLink, education, profile, projects, publicFile } from '@/lib/portfolio';
+import { education, profile, projects, publicFile } from '@/lib/portfolio';
 import { CourseList, LanguageList, SkillList } from '@/components/qualifications';
 
 export default function Home() {
@@ -15,26 +15,26 @@ export default function Home() {
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <p className="hero-byline">
-                <span className="byline-rule" /> طالب هندسة البرمجيات · جامعة صنعاء
+                <span className="byline-rule" /> طالب تقنية المعلومات · جامعة صنعاء
               </p>
               <h1>{profile.name}</h1>
-              <p className="hero-role">مطوّر ويب وتطبيقات هاتف.</p>
+              <p className="hero-role">شبكات الحاسوب وتطوير البرمجيات.</p>
               <p className="hero-desc">
-                أبني واجهات عربية تعمل على الحاسوب والهاتف. هنا أعرض شيفرتي، والقرارات التي اتّخذتها، وما
-                تعلّمته من كل مشروع.
+                كان مشروع تخرّجي في الدبلوم نظامًا لإدارة الشبكات. وأطوّر واجهات عربية للويب وتطبيقات للهاتف؛
+                أحب فهم الرحلة كاملة، من الجهاز الذي يرسل الطلب إلى الشاشة التي تعرض النتيجة.
               </p>
               <div className="hero-actions">
                 <Link href="/#projects" className="btn-primary">
                   استكشف أعمالي <Icon name="arrow" />
                 </Link>
-                <a href={contactLink} className="btn-text">
-                  <Icon name="mail" width="18" /> راسلني
-                </a>
+                <Link href="/projects/network-management/" className="btn-text">
+                  مشروع الشبكات <Icon name="arrow" width="18" />
+                </Link>
               </div>
               <div className="hero-specialties">
-                <span>أدواتي الأساسية</span>
+                <span>من دراستي ومشاريعي</span>
                 <p dir="ltr" lang="en">
-                  Next.js <i /> TypeScript <i /> Flutter
+                  Networking <i /> Next.js <i /> Flutter
                 </p>
               </div>
             </div>
@@ -67,8 +67,8 @@ export default function Home() {
             <div className="about-copy">
               <h2>مساري التقني</h2>
               <p>
-                أدرس كيف تتكامل الواجهة مع الخادم والبيانات. أستخدم الويب في مشاريعي المنشورة، وأطوّر مهاراتي
-                في الهاتف باستخدام Flutter وDart.
+                بدأ اهتمامي بالشبكات خلال الدبلوم. واليوم أدرس تقنية المعلومات في مسار هندسة البرمجيات، وأطبق ما
+                أتعلمه في واجهات الويب وتطبيقات الهاتف باستخدام Flutter وDart.
               </p>
               <Link href="/cv/" className="inline-action">
                 عرض السيرة الكاملة <Icon name="arrow" width="17" />

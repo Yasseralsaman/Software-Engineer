@@ -17,9 +17,9 @@ const plex = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site + '/'),
-  title: { default: 'ياسر السمان | مطوّر ويب وتطبيقات', template: '%s | ياسر السمان' },
+  title: { default: 'ياسر السمان | الشبكات وتطوير البرمجيات', template: '%s | ياسر السمان' },
   description:
-    'ملف ياسر السمان المهني: دراسات مشاريع فعلية في تطوير الويب والأتمتة، والمسار الأكاديمي ومعلومات التواصل.',
+    'ملف ياسر السمان المهني: مشروع الدبلوم في إدارة الشبكات، وتطبيقات الويب والهاتف، ونماذج من التوثيق التقني.',
   icons: { icon: publicFile('favicon.svg') },
   openGraph: {
     type: 'website',

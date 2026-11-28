@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { NetworkSketch, ReleaseEvidence } from '@/components/case-evidence';
 import { DeviceStudy } from '@/components/device-study';
 import { Header, Footer } from '@/components/site-frame';
 import { Icon } from '@/components/icon';
@@ -27,6 +28,7 @@ export default async function CasePage({ params }: Props) {
   const current = projects.findIndex((project) => project.slug === slug);
   if (current < 0) notFound();
   const project = projects[current];
+  const [context, approach, outcome] = project.headings ?? ['السؤال الذي بدأت منه', 'قرار التنفيذ', 'النتيجة'];
   const next = projects[(current + 1) % projects.length];
   return (
     <>
@@ -47,9 +49,13 @@ export default async function CasePage({ params }: Props) {
               <p>{project.subtitle}</p>
             </div>
             <div className="case-actions">
-              <a className="btn-primary" href={project.repo}>
-                الشيفرة على GitHub <Icon name="external" />
-              </a>
+              {project.repo ? (
+                <a className="btn-primary" href={project.repo}>
+                  {slug === 'release-notes' ? 'ملفات التوثيق على GitHub' : 'الشيفرة على GitHub'} <Icon name="external" />
+                </a>
+              ) : (
+                <Link href="/#about" className="btn-text">المسار الدراسي <Icon name="arrow" /></Link>
+              )}
               {project.live && (
                 <a className="btn-text" href={project.live}>
                   الموقع المباشر <Icon name="external" width="16" />
@@ -59,15 +65,17 @@ export default async function CasePage({ params }: Props) {
           </header>
           <div className="case-grid">
             <aside className="case-meta">
-              <h2>التقنيات</h2>
-              <ul>
-                {project.stack.map((tool) => (
-                  <li key={tool} lang="en" dir="ltr">
-                    {tool}
-                  </li>
-                ))}
-              </ul>
-              <h2>داخل المشروع</h2>
+              {project.stack.length > 0 && (
+                <>
+                  <h2>التقنيات</h2>
+                  <ul>
+                    {project.stack.map((tool) => (
+                      <li key={tool} lang="en" dir="ltr">{tool}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <h2>{slug === 'network-management' ? 'بطاقة المشروع' : 'داخل المشروع'}</h2>
               <ul>
                 {project.evidence.map((note) => (
                   <li key={note} className="evidence">
@@ -79,19 +87,21 @@ export default async function CasePage({ params }: Props) {
             </aside>
             <div className="case-story">
               <section>
-                <h2>السؤال الذي بدأت منه</h2>
+                <h2>{context}</h2>
                 <p className="case-question">{project.question}</p>
               </section>
               <section>
-                <h2>قرار التنفيذ</h2>
+                <h2>{approach}</h2>
                 <p>{project.decision}</p>
               </section>
               <section>
-                <h2>النتيجة</h2>
+                <h2>{outcome}</h2>
                 <p>{project.result}</p>
               </section>
             </div>
           </div>
+          {slug === 'network-management' && <NetworkSketch />}
+          {slug === 'release-notes' && <ReleaseEvidence />}
           {slug === 'serverplus' && <DeviceStudy />}
           <Link href={`/projects/${next.slug}/`} className="next-project">
             <span>المشروع التالي</span>
