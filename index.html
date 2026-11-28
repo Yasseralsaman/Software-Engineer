@@ -1,587 +1,246 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="البروفايل الشخصي لياسر السمان، طالب هندسة برمجيات ومطور ويب وتطبيقات.">
-    <title>ياسر السمان | طالب هندسة برمجيات ومطور Full-Stack</title>
-    
-    <!-- Font Awesome للأيقونات -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- CSS المخصص -->
-    <link rel="stylesheet" href="css/style.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-</head>
-<body class="dark-theme">
-    <!-- شريط التنقل -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <span class="logo-text">Software Engineer</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ياسر السمان | تطوير الويب وتطبيقات الهاتف</title>
+    <meta
+      name="description"
+      content="أعمال ياسر السمان، طالب هندسة البرمجيات بجامعة صنعاء. مشاريع الويب، تطوير التطبيقات، والسيرة الذاتية."
+    />
+    <meta name="theme-color" content="#191829" />
+    <meta property="og:title" content="ياسر السمان — من الورق إلى الشاشة" />
+    <meta property="og:description" content="أعمالي في تطوير الويب وتطبيقات الهاتف، وسيرتي الذاتية." />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://yasseralsaman.github.io/Software-Engineer/assets/studio-cover.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+    <header class="mast" id="home">
+      <div class="wrap mast-inner">
+        <a class="brand" href="#home"
+          ><img src="assets/mark.svg" width="38" height="38" alt="" /><span>ياسر السمان</span></a
+        >
+        <nav aria-label="التنقل الرئيسي">
+          <a href="#projects">الأعمال</a><a href="#about">عنّي</a><a href="#contact">التواصل</a>
+        </nav>
+        <a class="cv-link" href="downloads/Yasser-Al-Saman-CV.pdf" download
+          >السيرة الذاتية <span lang="en">PDF ↓</span></a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="byline">
+              <span class="inkline" aria-hidden="true"></span> ياسر السمان · مطوّر ويب وتطبيقات
+            </p>
+            <h1 id="hero-title">من الورق<br />إلى الشاشة<span class="period">.</span></h1>
+            <p class="intro">
+              أدرس هندسة البرمجيات في جامعة صنعاء. أرسم الفكرة أولًا، ثم أبني لها واجهة تعمل على شاشة الحاسوب
+              وفي راحة اليد.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#projects">استكشف أعمالي <span aria-hidden="true">↙</span></a
+              ><a class="textlink" href="#contact">تواصل معي</a>
             </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link active">الرئيسية</a></li>
-                <li><a href="#about" class="nav-link">نبذة</a></li>
-                <li><a href="#education" class="nav-link">التعليم</a></li>
-                <li><a href="#skills" class="nav-link">المهارات</a></li>
-                <li><a href="#projects" class="nav-link">المشاريع</a></li>
-                <li><a href="#certificates" class="nav-link">الشهادات</a></li>
-                <li><a href="#contact" class="nav-link">تواصل</a></li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+          </div>
+          <figure class="studio" id="studio" data-view="all">
+            <div class="viewport">
+              <img
+                class="scene"
+                src="assets/studio.svg"
+                width="800"
+                height="540"
+                fetchpriority="high"
+                alt="واجهة جبلية واحدة: مخطّط بالقلم على دفتر، وتصميم يعمل على الحاسوب والهاتف بجوار فنجان قهوة."
+              />
             </div>
+            <figcaption>
+              <p id="scene-caption" aria-live="polite">فكرة واحدة، من الرسم الأول إلى واجهتين.</p>
+              <div class="scene-controls" role="group" aria-label="استكشف مراحل الرسم" hidden>
+                <button type="button" data-view="all" aria-pressed="true">المشهد كاملًا</button
+                ><button type="button" data-view="paper" aria-pressed="false">الدفتر</button
+                ><button type="button" data-view="web" aria-pressed="false">الويب</button
+                ><button type="button" data-view="phone" aria-pressed="false">الهاتف</button>
+              </div>
+            </figcaption>
+          </figure>
         </div>
-    </nav>
-
-    <!-- القسم الرئيسي -->
-    <section id="home" class="hero-section">
-        <div class="hero-container">
-            <div class="hero-content">
-                <div class="hero-icon">
-                    <i class="fas fa-laptop-code"></i>
-                </div>
-                <h1 class="hero-title">ياسر السمان</h1>
-                <h2 class="hero-subtitle">طالب هندسة برمجيات | مطور ويب وتطبيقات</h2>
-                <p class="hero-desc">أبني مواقع وتطبيقات ويب وتطبيقات هاتف باستخدام التقنيات الحديثة، وأطور مهاراتي في البرمجة والشبكات والأمن السيبراني.</p>
-                
-                <div class="hero-buttons">
-                    <a href="#contact" class="btn-primary">
-                        <i class="fas fa-handshake"></i> تواصل معي
-                    </a>
-                    <a href="#skills" class="btn-secondary">
-                        <i class="fas fa-code"></i> مهاراتي التقنية
-                    </a>
-                </div>
+      </section>
+      <section class="works section" id="projects" aria-labelledby="work-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 id="work-title">أعمال من مكتبي</h2>
+              <p>واجهات بنيتها، ومشاريع تعلّمت من تخصيصها وتوثيقها.</p>
             </div>
+            <a class="subtle-link" href="https://github.com/Yasseralsaman"
+              >حساب GitHub <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <article class="feature">
+            <div class="feature-copy">
+              <p class="medium">واجهة ويب عربية</p>
+              <h3 lang="en" dir="ltr">ServerPlus</h3>
+              <p>
+                كيف يختار الزائر خدمة استضافة؟ قسمت الواجهة إلى صفحات للخدمات والتعريف والتواصل، مع شاشات مستقلة
+                للدخول وإنشاء الحساب.
+              </p>
+              <p class="tech" dir="ltr">HTML · CSS · JavaScript</p>
+              <div class="links">
+                <a href="https://github.com/Yasseralsaman/ServerPlus"
+                  >شيفرة المشروع <span aria-hidden="true">↗</span></a
+                ><a href="https://yasseralsaman.github.io/ServerPlus/"
+                  >عرض الموقع <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+            <figure class="project-shot">
+              <div class="browserbar" dir="ltr" aria-hidden="true">
+                <i></i><i></i><i></i><span>ServerPlus / services</span>
+              </div>
+              <img
+                src="assets/serverplus.webp"
+                width="1140"
+                height="720"
+                loading="lazy"
+                alt="صفحة الخدمات الفعلية في مشروع سيرفر بلس، تعرض خيارات الاستضافة ومواصفاتها."
+              />
+              <figcaption>من صفحة الخدمات في المشروع</figcaption>
+            </figure>
+          </article>
+          <div class="project-list">
+            <article>
+              <div>
+                <p class="medium">تصميم وتطوير</p>
+                <h3>موقع أعمالي</h3>
+              </div>
+              <p>الموقع الذي تتصفّحه: تجربة عربية خفيفة تتتبّع الفكرة من دفتر الرسم إلى شاشة الهاتف.</p>
+              <a
+                href="https://github.com/Yasseralsaman/Software-Engineer"
+                aria-label="مستودع موقع أعمالي على GitHub"
+                >المستودع ↗</a
+              >
+            </article>
+            <article>
+              <div>
+                <p class="medium">تخصيص مفتوح المصدر</p>
+                <h3 lang="en" dir="ltr">Yasser Bot</h3>
+              </div>
+              <p>
+                نسخة مشتقة من <bdi>KnightBot-Mini</bdi> تعلّمت فيها تنظيم أوامر بوت واتساب وإدارة جلساته
+                باستخدام <bdi>Node.js</bdi> و<bdi>Baileys</bdi>.
+              </p>
+              <a href="https://github.com/Yasseralsaman/Yasser_bot" aria-label="مستودع Yasser Bot على GitHub"
+                >المستودع ↗</a
+              >
+            </article>
+            <article>
+              <div>
+                <p class="medium">توثيق تقني</p>
+                <h3>إصدارات <bdi>Codex Manager</bdi></h3>
+              </div>
+              <p>توثيق خطوات إصدار البرنامج ونشره، من التحقق من الملفات إلى المزامنة والنسخ الاحتياطي.</p>
+              <a
+                href="https://github.com/Yasseralsaman/Managment-Codex-Releases"
+                aria-label="مستودع توثيق إصدارات Codex Manager على GitHub"
+                >المستودع ↗</a
+              >
+            </article>
+          </div>
         </div>
-    </section>
-
-    <!-- قسم النبذة -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">نبذة عني</h2>
-                <div class="section-line"></div>
+      </section>
+      <section class="profile section" id="about" aria-labelledby="about-title">
+        <div class="wrap profile-grid">
+          <div class="person">
+            <img src="assets/portrait.webp" width="560" height="560" alt="ياسر السمان" loading="lazy" />
+            <div>
+              <h2 id="about-title">عن ياسر</h2>
+              <p class="latin" dir="ltr" lang="en">Yasser Al-Saman</p>
             </div>
-            
-            <div class="about-content">
-                <div class="about-icon">
-                    <i class="fas fa-user-tie"></i>
+          </div>
+          <div class="bio">
+            <p class="bio-lead">أحب أن أفهم ما يحدث خلف الواجهة، بقدر ما أهتم بما يراه المستخدم أمامه.</p>
+            <p>
+              أنا طالب سنة ثالثة في كلية الحاسوب بجامعة صنعاء. أعمل على تطوير الويب والهاتف، وأتعلّم كيف تتكامل
+              الواجهة مع الخادم وقواعد البيانات. ولديّ اهتمام بالشبكات والأمن السيبراني.
+            </p>
+            <div class="history" id="education">
+              <h3>الدراسة</h3>
+              <dl>
+                <div>
+                  <dt>بكالوريوس تقنية المعلومات · هندسة البرمجيات</dt>
+                  <dd>جامعة صنعاء <span>· منذ 2024</span></dd>
                 </div>
-                <div class="about-text">
-                    <p>أنا <strong>ياسر السمان</strong>، طالب سنة ثالثة في هندسة البرمجيات بكلية الحاسوب بجامعة صنعاء.</p>
-                    <p>أعمل على تطوير المواقع والتطبيقات باستخدام React وNext.js وJavaScript وTypeScript وNode.js وFlutter وDart وC#.</p>
-                    <p>لدي اهتمام ببناء قواعد البيانات باستخدام SQL وSupabase، وتطوير واجهات برمجية وتجارب مستخدم متجاوبة وسهلة الاستخدام.</p>
-                    <p>أطوّر أيضًا مهاراتي في الشبكات والأمن السيبراني وLinux وGit وGitHub من خلال الدراسة والمشاريع العملية.</p>
+                <div>
+                  <dt>دبلوم هندسة البرمجيات</dt>
+                  <dd>أكاديمية البرمجة المتقدمة <span>· 2023–2024</span></dd>
                 </div>
+              </dl>
             </div>
+            <details id="skills">
+              <summary>التقنيات التي أستخدمها</summary>
+              <dl class="stack">
+                <div>
+                  <dt>الويب والخادم</dt>
+                  <dd dir="ltr">React · Next.js · TypeScript · JavaScript · Node.js · Tailwind CSS</dd>
+                </div>
+                <div>
+                  <dt>الهاتف وسطح المكتب</dt>
+                  <dd dir="ltr">Flutter · Dart · C#</dd>
+                </div>
+                <div>
+                  <dt>البيانات والأدوات</dt>
+                  <dd dir="ltr">SQL · Supabase · Git · Docker · Linux</dd>
+                </div>
+              </dl>
+            </details>
+            <details id="certificates">
+              <summary>الدورات والتعلّم</summary>
+              <p>
+                درست الشبكات وأمنها ضمن مسارات سيسكو، وتابعت دورات في تطوير الويب الشامل، وPython، وإدارة قواعد
+                البيانات واللغة الإنجليزية.
+              </p>
+            </details>
+          </div>
         </div>
-    </section>
-
-    <!-- قسم التعليم -->
-    <section id="education" class="education-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">المسار الأكاديمي</h2>
-                <div class="section-line"></div>
-                <p class="section-subtitle">رحلة التعلم والتطور الأكاديمي</p>
-            </div>
-            
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-icon">
-                        <i class="fas fa-university"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">2024 - الحاضر | السنة الثالثة</div>
-                        <h3 class="timeline-title">بكالوريوس تقنية المعلومات</h3>
-                        <h4 class="timeline-subtitle">كلية الحاسوب - جامعة صنعاء</h4>
-                        <p class="timeline-desc">
-                            تخصص هندسة البرمجيات<br>
-                            تركيز دراسي: تطوير البرمجيات، قواعد البيانات والشبكات
-                        </p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">2023 - 2024</div>
-                        <h3 class="timeline-title">دبلوم هندسة البرمجيات</h3>
-                        <h4 class="timeline-subtitle">أكاديمية البرمجة المتقدمة</h4>
-                        <p class="timeline-desc">
-                            تخصص في تطوير الأنظمة والشبكات<br>
-                            مشروع التخرج: نظام إدارة شبكات متكامل
-                        </p>
-                    </div>
-                </div>
-            </div>
+      </section>
+      <section class="contact section" id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-grid">
+          <div>
+            <h2 id="contact-title">لنتحدّث عن فكرتك.</h2>
+            <p>للاستفسارات والمشاريع، راسلني بالبريد أو تواصل معي مباشرة.</p>
+            <a class="email" href="mailto:776468641y@gmail.com" dir="ltr"
+              >776468641y@gmail.com <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="channels">
+            <a href="https://wa.me/967784888066">واتساب الأعمال ↗</a><a href="https://t.me/S88_Y">تلغرام ↗</a
+            ><a href="https://github.com/Yasseralsaman">GitHub ↗</a>
+          </div>
         </div>
-    </section>
-
-    <!-- قسم المهارات -->
-    <section id="skills" class="skills-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">المهارات التقنية</h2>
-                <div class="section-line"></div>
-                <p class="section-subtitle">تقنيات ولغات أتعامل معها وأطورها حاليًا عبر الدراسة والمشاريع العملية</p>
-            </div>
-            
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3 class="category-title"><i class="fas fa-code"></i> تطوير الويب وواجهات التطبيقات</h3>
-                    <div class="tech-tags">
-                        <span class="tech-tag">React.js</span>
-                        <span class="tech-tag">Next.js</span>
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">TypeScript</span>
-                        <span class="tech-tag">HTML5</span>
-                        <span class="tech-tag">CSS3</span>
-                        <span class="tech-tag">Tailwind CSS</span>
-                        <span class="tech-tag">Node.js</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="category-title"><i class="fas fa-mobile-alt"></i> تطبيقات الهاتف والبرمجة المرئية</h3>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Flutter</span>
-                        <span class="tech-tag">Dart</span>
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">Visual Programming</span>
-                        <span class="tech-tag">Java</span>
-                        <span class="tech-tag">C++</span>
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">PHP</span>
-                        <span class="tech-tag">Assembly</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="category-title"><i class="fas fa-tools"></i> قواعد البيانات والأدوات والشبكات</h3>
-                    <div class="tech-tags">
-                        <span class="tech-tag">SQL</span>
-                        <span class="tech-tag">Supabase</span>
-                        <span class="tech-tag">Database Design</span>
-                        <span class="tech-tag">API Development</span>
-                        <span class="tech-tag">Git & GitHub</span>
-                        <span class="tech-tag">Docker</span>
-                        <span class="tech-tag">Linux</span>
-                        <span class="tech-tag">Kali Linux</span>
-                        <span class="tech-tag">Networking</span>
-                        <span class="tech-tag">Cybersecurity</span>
-                    </div>
-                </div>
-            </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <span>ياسر السمان</span>
+        <div>
+          <a href="https://www.instagram.com/i2_8u">إنستغرام</a
+          ><a href="https://www.facebook.com/share/1AvpAZfAjd/">فيسبوك</a
+          ><a href="https://x.com/776468641y">X</a><a href="https://pin.it/3lHsz9ydt">Pinterest</a>
         </div>
-    </section>
-
-    <!-- قسم المشاريع -->
-    <section id="projects" class="projects-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">مشاريعي على GitHub</h2>
-                <div class="section-line"></div>
-                <p class="section-subtitle">نماذج عملية من تطوير الويب وتجربة التشغيل والأتمتة</p>
-            </div>
-
-            <div class="projects-grid">
-                <article class="project-card">
-                    <div class="project-icon"><i class="fas fa-user-circle"></i></div>
-                    <div class="project-content">
-                        <span class="project-type">موقع شخصي</span>
-                        <h3>Software Engineer Portfolio</h3>
-                        <p>موقع بروفايل احترافي يعرض التعليم والمهارات والدورات ومعلومات التواصل بتصميم متجاوب باللغة العربية.</p>
-                        <div class="project-tech">
-                            <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Yasseralsaman/Software-Engineer" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-                            <a href="https://software-engineer-alpha.vercel.app" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> العرض المباشر</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-icon"><i class="fas fa-server"></i></div>
-                    <div class="project-content">
-                        <span class="project-type">واجهة ويب متجاوبة</span>
-                        <h3>ServerPlus</h3>
-                        <p>واجهة عربية متعددة الصفحات لمفهوم خدمات استضافة المواقع، تتضمن الرئيسية والخدمات والتواصل وتسجيل الدخول وإنشاء الحساب.</p>
-                        <div class="project-tech">
-                            <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Yasseralsaman/ServerPlus" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-                            <a href="https://yasseralsaman.github.io/ServerPlus/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> العرض المباشر</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-icon"><i class="fab fa-whatsapp"></i></div>
-                    <div class="project-content">
-                        <span class="project-type">مشروع مفتوح المصدر مستنسخ ومخصص</span>
-                        <h3>Yasser Bot</h3>
-                        <p>نسخة مشتقة من KnightBot-Mini مبنية على Node.js وBaileys، لتجربة تخصيص بوت واتساب وإدارة الأوامر والجلسات وإعدادات التشغيل.</p>
-                        <div class="project-tech">
-                            <span>JavaScript</span><span>Node.js</span><span>Baileys</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Yasseralsaman/Yasser_bot" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-icon"><i class="fas fa-box-open"></i></div>
-                    <div class="project-content">
-                        <span class="project-type">إدارة إصدارات وتوثيق</span>
-                        <h3>Codex Manager Release Documentation</h3>
-                        <p>وثائق وإجراءات إصدارات وتنفيذ ونشر لبرنامج Codex Manager، تتضمن التحقق من الملفات والمزامنة والنُسخ الاحتياطي والمزامنة.</p>
-                        <div class="project-tech">
-                            <span>Release Docs</span><span>Deployment</span><span>Verification</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Yasseralsaman/Managment-Codex-Releases" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- قسم الشهادات -->
-    <section id="certificates" class="certificates-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">الشهادات والمؤهلات</h2>
-                <div class="section-line"></div>
-                <p class="section-subtitle">الشهادات المهنية والدورات المعتمدة</p>
-            </div>
-            
-            <div class="certificates-grid">
-                <!-- شهادات سيسكو -->
-                <div class="certificate-category">
-                    <h3 class="category-title"><i class="fas fa-network-wired"></i> شهادات سيسكو للشبكات</h3>
-                    <div class="certificates-row">
-                        <div class="certificate-card">
-                            <div class="certificate-icon cisco">
-                                <i class="fas fa-shield-alt"></i>
-                            </div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">CCNA Security</h4>
-                                <p class="certificate-desc">أمن الشبكات المتقدم</p>
-                                <span class="certificate-date">2025</span>
-                            </div>
-                        </div>
-                        
-                        <div class="certificate-card">
-                            <div class="certificate-icon cisco">
-                                <i class="fas fa-wifi"></i>
-                            </div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">CCNA Routing & Switching</h4>
-                                <p class="certificate-desc">التوجيه والتبديل في الشبكات</p>
-                                <span class="certificate-date">2025</span>
-                            </div>
-                        </div>
-                        
-                        <div class="certificate-card">
-                            <div class="certificate-icon cisco">
-                                <i class="fas fa-user-shield"></i>
-                            </div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">CCNA CyberOps</h4>
-                                <p class="certificate-desc">عمليات الأمن السيبراني</p>
-                                <span class="certificate-date">2023</span>
-                            </div>
-                        </div>
-
-                        <div class="certificate-card">
-                            <div class="certificate-icon cisco">
-                                <i class="fas fa-network-wired"></i>
-                            </div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">دورة Cisco الثالثة في الشبكات</h4>
-                                <p class="certificate-desc">توسيع مهارات الشبكات والتطبيق العملي</p>
-                                <span class="certificate-date">2026</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- شهادات البرمجة -->
-                <div class="certificate-category">
-                    <h3 class="category-title"><i class="fas fa-laptop-code"></i> شهادات البرمجة والتطوير</h3>
-                    <div class="certificates-row">
-                        <div class="certificate-card">
-                            <div class="certificate-icon web"><i class="fab fa-react"></i></div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">React.js</h4>
-                                <p class="certificate-desc">تطوير واجهات ويب تفاعلية ومكونات قابلة لإعادة الاستخدام</p>
-                            </div>
-                        </div>
-                        <div class="certificate-card">
-                            <div class="certificate-icon web"><i class="fas fa-layer-group"></i></div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">Next.js</h4>
-                                <p class="certificate-desc">تطوير تطبيقات React حديثة والتعامل مع التوجيه وإدارة الصفحات</p>
-                            </div>
-                        </div>
-                        <div class="certificate-card">
-                            <div class="certificate-icon web"><i class="fab fa-node-js"></i></div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">Node.js</h4>
-                                <p class="certificate-desc">تطوير تطبيقات جانب الخادم وواجهات برمجية</p>
-                            </div>
-                        </div>
-                        <div class="certificate-card">
-                            <div class="certificate-icon web"><i class="fas fa-mobile-alt"></i></div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">Flutter & Dart</h4>
-                                <p class="certificate-desc">تطوير تطبيقات الهاتف من قاعدة كود مشتركة</p>
-                            </div>
-                        </div>
-                        <div class="certificate-card">
-                            <div class="certificate-icon database"><i class="fas fa-database"></i></div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">Supabase</h4>
-                                <p class="certificate-desc">قاعدة بيانات ومصادقة وخدمات خلفية للتطبيقات</p>
-                            </div>
-                        </div>
-                        <div class="certificate-card">
-                            <div class="certificate-icon web"><i class="fas fa-code"></i></div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">TypeScript</h4>
-                                <p class="certificate-desc">كتابة جافاسكربت بنمط آمن وأنظمة قابلية صيانة أعلى</p>
-                            </div>
-                        </div>
-                        <div class="certificate-card">
-                            <div class="certificate-icon web"><i class="fas fa-paint-brush"></i></div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">CSS Tailwind</h4>
-                                <p class="certificate-desc">بناء واجهات متجاوبة باستخدام Utility-first CSS</p>
-                            </div>
-                        </div>
-                        <div class="certificate-card">
-                            <div class="certificate-icon web"><i class="fab fa-microsoft"></i></div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">C# & Visual Programming</h4>
-                                <p class="certificate-desc">تطوير البرمجيات المرئية وتطبيقات سطح المكتب</p>
-                            </div>
-                        </div>
-                        <div class="certificate-card">
-                            <div class="certificate-icon python">
-                                <i class="fab fa-python"></i>
-                            </div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">Python Professional</h4>
-                                <p class="certificate-desc">تطوير تطبيقات بايثون متقدمة</p>
-                                <span class="certificate-date">2025</span>
-                            </div>
-                        </div>
-                        
-                        <div class="certificate-card">
-                            <div class="certificate-icon web">
-                                <i class="fas fa-globe"></i>
-                            </div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">Full Stack Web Development</h4>
-                                <p class="certificate-desc">تطوير الويب الشامل</p>
-                                <span class="certificate-date">2024</span>
-                            </div>
-                        </div>
-                        
-                        <div class="certificate-card">
-                            <div class="certificate-icon database">
-                                <i class="fas fa-database"></i>
-                            </div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">Database Administrator</h4>
-                                <p class="certificate-desc">إدارة قواعد البيانات المتقدمة</p>
-                                <span class="certificate-date">2024</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- شهادات أخرى -->
-                <div class="certificate-category">
-                    <h3 class="category-title"><i class="fas fa-certificate"></i> شهادات أخرى</h3>
-                    <div class="certificates-row">
-                        <div class="certificate-card">
-                            <div class="certificate-icon english">
-                                <i class="fas fa-language"></i>
-                            </div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">Professional English</h4>
-                                <p class="certificate-desc">دورة لغة إنجليزية احترافية (14 شهر)</p>
-                                <span class="certificate-date">2024-2023</span>
-                            </div>
-                        </div>
-                        
-                        <div class="certificate-card">
-                            <div class="certificate-icon kali">
-                                <i class="fab fa-linux"></i>
-                            </div>
-                            <div class="certificate-content">
-                                <h4 class="certificate-title">Kali Linux Ethical Hacking</h4>
-                                <p class="certificate-desc">الاختراق الأخلاقي مع كالي لينكس</p>
-                                <span class="certificate-date">2023</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- قسم التواصل -->
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">تواصل معي</h2>
-                <div class="section-line"></div>
-                <p class="section-subtitle">يمكنك التواصل معي عبر أي من المنصات التالية</p>
-            </div>
-            
-            <div class="contact-content">
-                <!-- التواصل الأساسي -->
-                <div class="direct-contact">
-                    <div class="contact-item whatsapp">
-                        <div class="contact-icon">
-                            <i class="fab fa-whatsapp"></i>
-                        </div>
-                        <div class="contact-text">
-                            <h4>واتساب الأعمال</h4>
-                            <p>للتواصل السريع والرد الفوري</p>
-                            <a href="https://wa.me/+967784888066" class="contact-btn" target="_blank">
-                                <i class="fab fa-whatsapp"></i> ابدأ محادثة
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item email">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-text">
-                            <h4>البريد الإلكتروني</h4>
-                            <p>للرسائل الرسمية والمشاريع</p>
-                            <a href="mailto:776468641y@gmail.com" class="contact-btn">
-                                <i class="fas fa-paper-plane"></i> إرسال بريد
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item telegram">
-                        <div class="contact-icon">
-                            <i class="fab fa-telegram"></i>
-                        </div>
-                        <div class="contact-text">
-                            <h4>تلجرام</h4>
-                            <p>للمحادثات </p>
-                            <a href="https://t.me/S88_Y" class="contact-btn" target="_blank">
-                                <i class="fab fa-telegram"></i> محادثة 
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- وسائل التواصل الاجتماعي -->
-                <div class="social-grid">
-                    <a href="https://www.instagram.com/i2_8u" class="social-card instagram" target="_blank">
-                        <div class="social-icon">
-                            <i class="fab fa-instagram"></i>
-                        </div>
-                        <div class="social-info">
-                            <h4>انستغرام</h4>
-                            <p>Software Engineer</p>
-                        </div>
-                    </a>
-                    
-                    <a href="https://www.facebook.com/share/1AvpAZfAjd/" class="social-card facebook" target="_blank">
-                        <div class="social-icon">
-                            <i class="fab fa-facebook-f"></i>
-                        </div>
-                        <div class="social-info">
-                            <h4>فيسبوك</h4>
-                            <p>Software Engineer</p>
-                        </div>
-                    </a>
-                    
-                    <a href="https://x.com/776468641y" class="social-card twitter" target="_blank">
-                        <div class="social-icon">
-                            <i class="fab fa-twitter"></i>
-                        </div>
-                        <div class="social-info">
-                            <h4>تويتر (X)</h4>
-                            <p>Software Engineer</p>
-                        </div>
-                    </a>
-                    
-                    <a href="https://pin.it/3lHsz9ydt" class="social-card pinterest" target="_blank">
-                        <div class="social-icon">
-                            <i class="fab fa-pinterest"></i>
-                        </div>
-                        <div class="social-info">
-                            <h4>بنترست</h4>
-                            <p>Software Engineer</p>
-                        </div>
-                    </a>
-                    
-                    <a href="https://github.com/Yasseralsaman" class="social-card github" target="_blank">
-                        <div class="social-icon">
-                            <i class="fab fa-github"></i>
-                        </div>
-                        <div class="social-info">
-                            <h4>جيت هاب</h4>
-                            <p>Software Engineer</p>
-                        </div>
-                    </a>
-                </div>
-                
-                <!-- ملاحظة -->
-                <div class="contact-note">
-                    <div class="note-icon">
-                        <i class="fas fa-clock"></i>
-                    </div>
-                    <p>أسعى للرد على جميع الرسائل في أسرع وقت ممكن. للاستفسارات العاجلة، يفضل التواصل عبر واتساب.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- الفوتر -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">Software Engineer</div>
-                <p class="footer-text">© <span id="current-year">2024</span> ياسر السمان. جميع الحقوق محفوظة.</p>
-                <div class="footer-social">
-                    <a href="https://github.com/Yasseralsaman" class="social-icon" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="mailto:776468641y@gmail.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://wa.me/+967784888066" class="social-icon" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                </div>
-            </div>
-        </div>
+        <a href="downloads/Yasser-Studio-Kit.zip" download>حزمة الأغلفة ↓</a><a href="#home">أعلى الصفحة ↑</a>
+      </div>
     </footer>
-
-    <!-- JavaScript -->
-    <script src="js/script.js"></script>
-</body>
-
+  </body>
 </html>

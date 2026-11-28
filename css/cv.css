@@ -1,0 +1,170 @@
+@font-face {
+  font-family: Plex;
+  src: url('../assets/fonts/plex-ar-400.woff2');
+}
+@font-face {
+  font-family: Plex;
+  src: url('../assets/fonts/plex-ar-600.woff2');
+  font-weight: 600;
+}
+@font-face {
+  font-family: Plex;
+  src: url('../assets/fonts/plex-ar-700.woff2');
+  font-weight: 700;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #efedf2;
+}
+body {
+  margin: 0;
+  color: #242134;
+  font:
+    400 10.5pt/1.62 Plex,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+}
+main,
+nav {
+  max-width: 210mm;
+  margin: auto;
+}
+main {
+  background: #fff;
+  padding: 11mm 16mm 12mm;
+}
+nav {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding: 0.8rem;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+header {
+  border-top: 4px solid #544766;
+  border-bottom: 1px solid #a89bb1;
+  padding: 0.7rem 0 0.8rem;
+}
+.identity {
+  color: #675779;
+  text-align: right;
+  font:
+    600 10pt 'Segoe UI',
+    Arial,
+    sans-serif;
+  letter-spacing: 0.06em;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+h1 {
+  font-size: 33pt;
+  line-height: 1.3;
+}
+.role {
+  font-size: 14pt;
+  font-weight: 600;
+}
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.23rem 0.5rem;
+  font-size: 9pt;
+  margin-top: 0.36rem;
+}
+.contact a {
+  text-decoration: none;
+}
+section {
+  margin-top: 3.8mm;
+  break-inside: avoid;
+}
+h2 {
+  font-size: 14pt;
+  color: #57476d;
+  line-height: 1.5;
+  border-bottom: 1px solid #ddd6e1;
+  padding-bottom: 0.3mm;
+  margin-bottom: 1mm;
+}
+article + article {
+  margin-top: 1.4mm;
+}
+h3 {
+  font-size: 11pt;
+  line-height: 1.48;
+}
+h3 a {
+  text-decoration: none;
+}
+dl > div {
+  display: flex;
+  gap: 1em;
+  align-items: baseline;
+}
+dt {
+  min-width: 7.5em;
+  font-weight: 600;
+}
+bdi {
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.contact bdi {
+  white-space: nowrap;
+}
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    background: white;
+  }
+  nav {
+    display: none;
+  }
+  main {
+    width: 210mm;
+    margin: 0;
+  }
+  a {
+    color: inherit;
+  }
+  body {
+    print-color-adjust: exact;
+  }
+}
+@media screen and (max-width: 620px) {
+  main {
+    padding: 1.25rem;
+  }
+  dl > div {
+    display: block;
+    margin: 0.35rem 0;
+  }
+}
+@media print {
+  body main {
+    font-size: 11.2pt;
+    line-height: 1.68;
+  }
+  main section {
+    margin-top: 5mm;
+  }
+  main article + article {
+    margin-top: 2mm;
+  }
+}

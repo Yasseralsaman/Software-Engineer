@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">من الورق إلى الشاشة</title><desc id="desc">رسم واجهة جبلية في دفتر، والواجهة نفسها على حاسوب وهاتف فوق مكتب بجانب فنجان قهوة.</desc>
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#896a61"/><stop offset=".36" stop-color="#574957"/><stop offset="1" stop-color="#282940"/></linearGradient>
+    <linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#aaa1b2"/><stop offset=".38" stop-color="#736c88"/><stop offset=".78" stop-color="#514c68"/><stop offset="1" stop-color="#9891a8"/></linearGradient>
+    <linearGradient id="rim" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ddd0ce"/><stop offset=".3" stop-color="#898397"/><stop offset="1" stop-color="#514f6c"/></linearGradient>
+    <linearGradient id="mug" x2="1" y2=".1" gradientUnits="objectBoundingBox"><stop stop-color="#934a36"/><stop offset=".27" stop-color="#f3a46e"/><stop offset=".7" stop-color="#c66a44"/><stop offset="1" stop-color="#763c36"/></linearGradient>
+    <linearGradient id="sky" x2=".22" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#40365e"/><stop offset=".52" stop-color="#9e7791"/><stop offset=".85" stop-color="#f6b184"/><stop offset="1" stop-color="#fad1a0"/></linearGradient>
+    <linearGradient id="paper" x2="1" y2=".45" gradientUnits="objectBoundingBox"><stop stop-color="#e5ceb6"/><stop offset=".52" stop-color="#f4e5cf"/><stop offset="1" stop-color="#ccb6ae"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#100f20" stop-opacity=".88"/><stop offset="1" stop-color="#100f20" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze"><stop stop-color="#8a6d94" stop-opacity=".30"/><stop offset="1" stop-color="#8a6d94" stop-opacity="0"/></radialGradient>
+    <pattern id="keys" width="18" height="17" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="15.3" height="13.5" rx="2.6" fill="#312e43"/><path d="M4 5h3" stroke="#b8aabc" stroke-width=".95"/></pattern>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#8b7980"/></pattern>
+    <clipPath id="table"><path d="M38 328 292 184 776 271 556 496 38 417Z"/></clipPath>
+    <symbol id="ridge" viewBox="0 0 300 130" preserveAspectRatio="none">
+      <path fill="url(#sky)" d="M0 0h300v130H0z"/><circle cx="226" cy="49" r="19" fill="#ffdfac"/>
+      <path d="m0 88 43-24 16 7 31-24 36 27 39-37 13 13 14-7 41 31 27-21 40 27v50H0Z" fill="#88728c"/>
+      <path d="m0 112 49-39 32 18 51-52 14 12 21-22 49 58 32-24 52 38v29H0Z" fill="#544963"/>
+      <path d="m94 78 38-39 14 12 21-22-18 39-11-10-13 15 7-23Z" fill="#e8aa90"/>
+      <path d="m167 29 12 26 10 4 8 19-25-18-12 1Z" fill="#a97e85"/>
+      <path d="m0 109 35-18 31 12 42-15 38 16 51-22 27 10 37-15 39 16v37H0Z" fill="#35344e"/>
+      <path d="m0 118 37-9 38 11 63-11 42 12 46-17 32 6 42-11v31H0Z" fill="#22283d"/>
+    </symbol>
+  </defs>
+  <ellipse cx="413" cy="281" rx="390" ry="237" fill="url(#haze)"/>
+  <ellipse cx="411" cy="423" rx="339" ry="81" fill="url(#shadow)"/>
+  <path d="m38 328 254-144 484 87v9L557 506 38 426Z" fill="#342c3c"/>
+  <path d="m38 328 254-144 484 87-220 225-518-79Z" fill="url(#wood)"/>
+  <g clip-path="url(#table)" stroke="#d5a58e" opacity=".13"><path d="m-60 278 880 148m-900-108 900 148m-790-209 890 155m-890-133 854 148m-840-181 880 155"/><path d="m-90 309 880 148m-790-206 890 155m-750-194 854 148" stroke-width=".6"/></g>
+  <path d="m40 417 515 80 220-225" stroke="#dba18d" stroke-opacity=".5" stroke-width="1.5"/>
+  <ellipse cx="403" cy="358" rx="232" ry="51" fill="url(#shadow)" transform="rotate(4 403 358)"/>
+  <g transform="matrix(1 .075 -.07 1 278 82)">
+    <rect x="-3" y="-4" width="332" height="209" rx="9" fill="url(#rim)"/><rect width="326" height="202" rx="7" fill="#161723"/>
+    <circle cx="164" cy="4.5" r="1.2" fill="#746c81"/><rect x="8" y="9" width="310" height="180" rx="3" fill="#f4eade"/>
+    <g font-family="Arial,sans-serif"><path d="M9 11h308v20H9z" fill="#212333"/><circle cx="19" cy="20" r="2" fill="#edab84"/><circle cx="26" cy="20" r="2" fill="#b29aa6"/><circle cx="33" cy="20" r="2" fill="#68627d"/><text x="159" y="23" font-size="6.5" fill="#ded5db" text-anchor="middle">masar / field notes</text>
+    <use href="#ridge" x="15" y="37" width="296" height="119"/><text x="27" y="137" font-family="Georgia,serif" font-size="22" fill="#fff4df">Ridge notes</text><text x="29" y="148" font-size="5" letter-spacing="1.2" fill="#dfd7dc">FIELD JOURNAL</text>
+    <rect x="19" y="164" width="28" height="16" rx="2" fill="#cdb4a5"/><path d="m21 177 7-7 4 3 4-6 9 10" stroke="#76677a"/><path d="M55 168h63m-63 6h39" stroke="#8a7680" stroke-width="2.5"/><rect x="250" y="164" width="52" height="13" rx="6" fill="#373447"/><text x="276" y="173" text-anchor="middle" font-size="5" fill="#fff0df">Explore trail</text></g>
+    <path d="M38 197h250" stroke="#383647" stroke-width="2"/>
+  </g>
+  <g transform="matrix(1 .075 -.73 .55 264 284)"><path d="M0 0h326v144q0 6-7 6H9q-9 0-9-7Z" fill="#454153"/><rect x="0" y="0" width="326" height="141" rx="5" fill="url(#metal)"/><rect x="16" y="9" width="294" height="79" rx="5" fill="#6d6578"/><rect x="20" y="12" width="286" height="72" rx="3" fill="url(#keys)"/><path d="M105 78h108" stroke="#302e41" stroke-width="9"/><rect x="112" y="95" width="103" height="37" rx="3" stroke="#b4a8b5"/><path d="M4 140h317" stroke="#d6c7ce" stroke-width="2"/></g>
+  <g transform="translate(144 263)"><ellipse cx="9" cy="30" rx="62" ry="18" fill="url(#shadow)"/><ellipse cy="25" rx="45" ry="13" fill="#7e5a5d"/><ellipse cy="22" rx="46" ry="11" fill="#bb846d"/><ellipse cy="21" rx="35" ry="6" fill="#795251"/><path d="M26-14c26-10 31 25 5 30" stroke="#8d4e3c" stroke-width="9"/><path d="M28-15c22-7 24 21 5 26" stroke="#e59461" stroke-width="4"/><path d="M-30-20q1 41 15 44 14 5 29 0 12-6 15-43Z" fill="url(#mug)"/><ellipse cy="-20" rx="30" ry="9" fill="#f9ba88"/><ellipse cy="-19" rx="25" ry="6" fill="#492c32"/><path d="M-18-18q8-4 14-2" stroke="#a97861" stroke-linecap="round"/><path d="M-8-36q-7-8 0-17t-1-16m13 30q-4-5 1-11" stroke="#f4ceaf" opacity=".38" stroke-linecap="round"/></g>
+  <g transform="matrix(.94 .105 -.41 .66 113 351)"><rect x="1" y="6" width="191" height="130" rx="5" fill="#463c4f"/><rect x="-1" y="2" width="191" height="129" rx="4" fill="#c2a399"/><rect width="189" height="126" rx="4" fill="url(#paper)"/><rect width="189" height="126" rx="4" fill="url(#dots)" opacity=".45"/><path d="M19 5v115" stroke="#b08a86"/>
+    <g stroke="#766277" fill="none" stroke-width="1.6"><path d="m31 29 96-1 2 64-99 2Z"/><path d="m33 36 91-1m-89 44 22-18 12 7 25-27 27 29m-30-25-5 19 8-6 12 11m-73 13 90-2m-89 7 38-1"/><circle cx="109" cy="46" r="4"/><path d="m144 47 23 1-1 48-23-1Zm2 31 8-11 9 9m-16 10h13M129 60q7-5 12-3m-4-3 4 3-4 3"/></g>
+    <text x="31" y="20" font-size="9" font-family="Georgia,serif" font-style="italic" fill="#685365">Ridge notes</text><path d="m34 104 39 1m5-1 26 1m4 0 10-1" stroke="#a27e76"/><path d="M4 11h10M4 29h10M4 47h10M4 65h10M4 83h10M4 101h10M4 117h10" stroke="#403849" stroke-width="3.3" stroke-linecap="round"/></g>
+  <path d="m271 425 92 14 8 4-10 1-92-14Z" fill="#ae7657"/><path d="m271 425 92 14-2 3-91-14Z" fill="#efb77b"/><path d="m363 439 9 5-11-1Z" fill="#ead0ad"/><path d="m369 442 4 2-5-.3Z" fill="#383449"/>
+  <ellipse cx="592" cy="359" rx="76" ry="23" fill="url(#shadow)"/>
+  <g transform="matrix(.84 .16 -.39 .82 590 278)"><rect x="1" y="5" width="74" height="140" rx="12" fill="#151420"/><rect width="74" height="140" rx="12" fill="#998aa4"/><rect x="2" y="2" width="70" height="135" rx="10" fill="#1d1d2a"/><rect x="6" y="7" width="62" height="124" rx="7" fill="#f1e6d9"/><use href="#ridge" x="8" y="26" width="58" height="64"/><rect x="24" y="9" width="26" height="4" rx="2" fill="#242432"/><text x="11" y="21" font-size="5" font-family="Arial,sans-serif" fill="#50465c">Masar</text><text x="11" y="100" font-size="8" font-family="Georgia,serif" fill="#3b344a">Ridge notes</text><path d="M12 106h40m-40 4h26" stroke="#ac9696"/><rect x="12" y="116" width="34" height="7" rx="3.5" fill="#544965"/></g>
+</svg>

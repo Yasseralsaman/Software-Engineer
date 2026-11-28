@@ -1,28 +1,28 @@
-# Yasser Al-Saman Portfolio
+# ياسر السمان — من الورق إلى الشاشة
 
-A responsive Arabic personal portfolio for Yasser Al-Saman, an IT student specializing in software engineering.
+موقع أعمال عربي ثابت يعرض المشاريع، والمسار الأكاديمي، والتقنيات، ووسائل التواصل. يشرح الرسم التفاعلي كيف تتحوّل واجهة واحدة من مخطّط على الورق إلى نسختي ويب وهاتف. الجبال في الرسم دراسة واجهة توضيحية؛ أمّا صورة ServerPlus فهي من صفحة الخدمات الفعلية للمشروع.
 
-## Technologies
+## التشغيل
 
-- HTML5
-- CSS3
-- JavaScript
-- Font Awesome
-- Google Fonts
+افتح `index.html` أو نفّذ `python -m http.server 8000` من مستودع المشروع. لا يحتاج الموقع إلى تثبيت حزم أو إلى CDN: الخطوط والصور محلية، ويبقى المحتوى والتنقّل ظاهرين عند تعطيل JavaScript. يُنشر الموقع كملفات ثابتة على GitHub Pages.
 
-## Sections
+## خريطة المشروع
 
-- About
-- Academic background
-- Technical skills
-- GitHub projects
-- Certificates and courses
-- Contact links
+- `index.html` و`css/style.css`: الموقع المتجاوب وأقسام الأعمال والتعريف والتواصل.
+- `assets/studio.svg` و`js/script.js`: الرسم الأصلي والتقريب التفاعلي لمراحل الدفتر والويب والهاتف.
+- `cv.html` و`css/cv.css`: نسخة السيرة العربية القابلة للتعديل والطباعة بمقاس A4.
+- `downloads/Yasser-Al-Saman-CV.pdf`: سيرة من صفحة واحدة، بنص قابل للتحديد وروابط المشاريع.
+- `downloads/Yasser-Studio-Kit.zip`: صورة الحساب، تسعة أغلفة/منشورات، معاينة واتساب، السيرة ودليل الاستخدام.
+- `assets/fonts/OFL.txt`: ترخيص خط IBM Plex Sans Arabic المحفوظ محليًا.
 
-## Run locally
+## إعادة تصدير الملفات (اختياري)
 
-Open `index.html` in a browser, or serve the folder with a local static server:
+هذه الأدوات ليست مطلوبة لتشغيل الموقع. للتصدير تحتاج إلى Node.js وPython 3 وPlaywright مع Chromium، أو إلى Chrome مثبتًا مع تعيين `CHROME_CHANNEL=chrome`.
 
-```bash
-python -m http.server 8000
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node tools/export-studio.cjs ../studio-exports
 ```
+
+يمكن تمرير مسار الصورة الأصلية بصيغة PNG أو WebP بعد مجلد الإخراج. عند إغفاله يستخدم المُصدِّر صورة الموقع. ينشئ الأمر ملفات الصور المنفردة في المجلد المحدد ويحدّث الحزمة وملف PDF وصور المشاركة داخل المشروع. احتفظ بصور المراجع الخاصة ولقطات الهاتف خارج المستودع.
