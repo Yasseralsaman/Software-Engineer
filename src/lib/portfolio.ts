@@ -151,10 +151,10 @@ export const training: { group: string; courses: TrainingCourse[] }[] = [
   {
     group: 'الشبكات والأمن السيبراني',
     courses: [
-      { name: 'CCNA Security', period: '2025' },
-      { name: 'CCNA Routing & Switching', period: '2025' },
+      { name: 'CCNA1 Security', period: '2025' },
+      { name: 'CCNA2 Routing & Switching', period: '2025' },
       { name: 'CCNA CyberOps', period: '2023' },
-      { name: 'دورة Cisco الثالثة في الشبكات', period: '2026' },
+      { name: ' Cisco CCNA3', period: '2026' },
       { name: 'Kali Linux Ethical Hacking', period: '2023' },
     ],
   },
