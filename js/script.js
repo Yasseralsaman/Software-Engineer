@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }, observerOptions);
     
     // تطبيق تأثير الظهور على العناصر
-    document.querySelectorAll('.skill-card, .certificate-card, .timeline-item, .contact-item, .social-card').forEach(el => {
+    document.querySelectorAll('.skill-card, .project-card, .certificate-card, .timeline-item, .contact-item, .social-card').forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(20px)';
         el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
