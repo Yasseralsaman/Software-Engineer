@@ -5,10 +5,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { categories, publicFile, type Category, type Project } from '@/lib/portfolio';
 import { Icon } from './icon';
+import { NetworkPathPreview } from './network-path';
 
 function Feature({ project }: { project: Project }) {
+  const isNetwork = project.slug === 'network-management';
   return (
-    <article className="featured-work">
+    <article className={isNetwork ? 'featured-work network-feature' : 'featured-work'}>
       <div className="feature-info">
         <span className="project-kind">
           <span className="warm-dot" /> {project.category}
@@ -20,33 +22,35 @@ function Feature({ project }: { project: Project }) {
         </h3>
         <p className="feature-sub">{project.subtitle}</p>
         <p>{project.summary}</p>
-        <ul className="tech-line" aria-label="تقنيات المشروع">
-          {project.stack.map((item) => (
-            <li key={item} lang="en">
-              {item}
-            </li>
-          ))}
-        </ul>
+        {project.stack.length > 0 && (
+          <ul className="tech-line" aria-label="تقنيات المشروع">
+            {project.stack.map((item) => (
+              <li key={item} lang="en">{item}</li>
+            ))}
+          </ul>
+        )}
         <Link href={`/projects/${project.slug}/`} className="feature-link">
-          اقرأ دراسة المشروع <Icon name="arrow" />
+          {isNetwork ? 'اطّلع على مشروع التخرّج' : 'اقرأ دراسة المشروع'} <Icon name="arrow" />
         </Link>
       </div>
-      <div className="feature-art">
-        <div className="feature-window">
-          <div className="window-title" dir="ltr" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <span>ServerPlus / services</span>
+      {isNetwork ? <NetworkPathPreview /> : (
+        <div className="feature-art">
+          <div className="feature-window">
+            <div className="window-title" dir="ltr" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <span>ServerPlus / services</span>
+            </div>
+            <Image
+              src={publicFile('media/serverplus-desktop.webp')}
+              alt="صفحة الخدمات من مشروع ServerPlus تعرض خطتين للاستضافة جنبًا إلى جنب"
+              width={1140}
+              height={720}
+            />
           </div>
-          <Image
-            src={publicFile('media/serverplus-desktop.webp')}
-            alt="صفحة الخدمات من مشروع ServerPlus تعرض خطتين للاستضافة جنبًا إلى جنب"
-            width={1140}
-            height={720}
-          />
         </div>
-      </div>
+      )}
     </article>
   );
 }
@@ -80,14 +84,13 @@ export function WorkIndex({ items }: { items: Project[] }) {
         </span>
         <div className="work-results">
           {visible.map((project) =>
-            project.slug === 'serverplus' ? (
+            project.slug === 'network-management' || project.slug === 'serverplus' ? (
               <Feature key={project.slug} project={project} />
             ) : (
               <article key={project.slug} className="project-row">
                 <div className={`row-icon kind-${project.slug}`}>
                   <Icon
                     name={
-                      project.category === 'الشبكات' ? 'router' :
                       project.slug === 'portfolio' ? 'code' : project.slug === 'yasser-bot' ? 'fork' : 'book'
                     }
                     width="23"

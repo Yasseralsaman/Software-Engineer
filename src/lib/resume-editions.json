@@ -1,0 +1,20 @@
+{
+  "full": {
+    "label": "السيرة الكاملة",
+    "route": "/cv/",
+    "filename": "Yasser-Al-Saman-CV.pdf",
+    "pages": 2
+  },
+  "networking": {
+    "label": "تدريب الشبكات",
+    "route": "/cv/networking/",
+    "filename": "Yasser-Al-Saman-CV-Networking.pdf",
+    "pages": 1
+  },
+  "web": {
+    "label": "تطوير الويب",
+    "route": "/cv/web/",
+    "filename": "Yasser-Al-Saman-CV-Web.pdf",
+    "pages": 1
+  }
+}

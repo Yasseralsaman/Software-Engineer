@@ -21,6 +21,18 @@
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
+.resume-nav [aria-current='page'] { color: #423469; font-weight: 700; text-decoration-thickness: 2px; }
+.resume-nav .resume-download {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem .8rem;
+  background: #493d68;
+  color: white;
+  border-radius: .35rem;
+  text-decoration: none;
+}
+.resume-download:hover { background: #342951; }
 .resume-leaf {
   display: flex;
   flex-direction: column;
@@ -92,6 +104,7 @@
 .cv-section {
   margin-top: 5mm;
 }
+.cv-portfolio bdi { color: #493d68; text-decoration: underline; text-underline-offset: .18em; }
 .cv-section > h2 {
   color: #493d68;
   font-size: 14.3pt;
@@ -237,6 +250,11 @@
   grid-template-columns: 23mm 1fr;
   gap: 3mm;
 }
+.cv-focus-skills { display: grid; gap: 1.4mm; }
+.cv-focus-skills > div { display: grid; grid-template-columns: 34mm 1fr; gap: 3mm; }
+.cv-focus-skills dt { color: #493d68; font-weight: 600; }
+.cv-focus-courses { display: flex; flex-wrap: wrap; gap: 1mm 5mm; list-style: none; }
+.cv-focus-courses small { color: #605968; }
 @page {
   size: A4;
   margin: 0;
@@ -274,6 +292,7 @@
   .resume-leaf:first-child .cv-project + .cv-project {
     margin-top: 2mm;
   }
+  .resume-leaf.cv-application .cv-section { margin-top: 5.5mm; }
   .resume-leaf + .resume-leaf {
     margin: 0;
     break-before: page;
@@ -331,4 +350,5 @@
     grid-template-columns: 1fr;
     gap: 0;
   }
+  .cv-focus-skills > div { grid-template-columns: 1fr; gap: 0; }
 }

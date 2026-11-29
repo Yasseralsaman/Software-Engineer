@@ -1,7 +1,8 @@
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
-import { readFile, mkdir, copyFile } from 'node:fs/promises';
+import { readFile, mkdir, copyFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import editions from '../src/lib/resume-editions.json' with { type: 'json' };
 
 import { basePath as base } from './hosting.mjs';
 const root = path.resolve('out');
@@ -39,24 +40,23 @@ let browser;
 try {
   browser = await chromium.launch(process.env.CHROME_CHANNEL ? { channel: process.env.CHROME_CHANNEL } : {});
   const page = await browser.newPage({ javaScriptEnabled: false });
-  await page.goto(`http://127.0.0.1:${server.address().port}${base}/cv/`);
   await page.emulateMedia({ media: 'print' });
-  await page.evaluate(() => document.fonts.ready);
-  await page.locator('.resume-sheet').waitFor();
-  await page
-    .locator('.resume-sheet img')
-    .evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
   await mkdir('public/downloads', { recursive: true });
-  await page.pdf({
-    path: 'public/downloads/Yasser-Al-Saman-CV.pdf',
-    preferCSSPageSize: true,
-    printBackground: true,
-    tagged: true,
-  });
-  await copyFile(
-    'public/downloads/Yasser-Al-Saman-CV.pdf',
-    path.join(root, 'downloads', 'Yasser-Al-Saman-CV.pdf'),
-  );
+  await mkdir(path.join(root, 'downloads'), { recursive: true });
+  for (const { route, filename, pages } of Object.values(editions)) {
+    const response = await page.goto(`http://127.0.0.1:${server.address().port}${base}${route}`);
+    if (!response?.ok()) throw Error(`Could not load ${route}`);
+    await page.locator('.resume-sheet').waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('.resume-sheet img').evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
+    const bytes = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true });
+    const count = bytes.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+    if (count !== pages) throw Error(`${filename}: expected ${pages} pages, got ${count}`);
+    const filenamePublic = path.join('public', 'downloads', filename);
+    await writeFile(filenamePublic, bytes);
+    await copyFile(filenamePublic, path.join(root, 'downloads', filename));
+    console.log(`${filename}: ${count} page(s)`);
+  }
 } finally {
   await browser?.close();
   server.close();

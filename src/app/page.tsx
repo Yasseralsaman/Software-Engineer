@@ -71,7 +71,7 @@ export default function Home() {
                 أتعلمه في واجهات الويب وتطبيقات الهاتف باستخدام Flutter وDart.
               </p>
               <Link href="/cv/" className="inline-action">
-                عرض السيرة الكاملة <Icon name="arrow" width="17" />
+                السيرة الكاملة ونسخ التقديم <Icon name="arrow" width="17" />
               </Link>
             </div>
             <div className="about-content">

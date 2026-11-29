@@ -1,12 +1,7 @@
 import { Icon } from './icon';
+import { networkStops } from './network-path';
 
 const releaseFiles = 'https://github.com/Yasseralsaman/Managment-Codex-Releases/blob/58abecec0d93ed1b5a9d6cf6ad93821a4ac9d76b';
-
-const stops = [
-  { icon: 'laptop', title: 'جهاز المستخدم', detail: 'بعد معرفة عنوان الخادم، يرسل الجهاز الحزمة إلى بوابة الشبكة المحلية.' },
-  { icon: 'router', title: 'الموجّه', detail: 'يختار الخطوة التالية نحو شبكة الخادم. قد تعبر الحزمة عدة موجّهات في الطريق.' },
-  { icon: 'server', title: 'الخادم', detail: 'يستقبل التطبيق الطلب ويرسل استجابة. ليس شرطًا أن تسلك الاستجابة الطريق نفسه.' },
-] as const;
 
 export function NetworkSketch() {
   return (
@@ -16,7 +11,7 @@ export function NetworkSketch() {
         <p>مثال تعليمي مبسّط، وليس مخطط البنية الفعلية لمشروع الدبلوم.</p>
       </figcaption>
       <ol className="network-stops">
-        {stops.map((stop, index) => (
+        {networkStops.map((stop, index) => (
           <li key={stop.icon}>
             <div><Icon name={stop.icon} width="28" height="28" /><span>{index + 1} / 3</span></div>
             <h3>{stop.title}</h3>

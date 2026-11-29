@@ -1,7 +1,10 @@
+import editions from './resume-editions.json';
+
 export const profile = {
   name: 'ياسر السمان',
   latinName: 'Yasser Al-Saman',
   email: 'eng.yasser066@gmail.com',
+  portfolioUrl: 'https://engyasser066.vercel.app',
   github: 'https://github.com/Yasseralsaman',
   whatsapp: 'https://wa.me/967784888066',
   telegram: 'https://t.me/S88_Y',
@@ -10,7 +13,7 @@ export const profile = {
 
 export const publicFile = (file: string) =>
   `${process.env.NEXT_PUBLIC_BASE_PATH ?? '/Software-Engineer'}/${file}`;
-export const cvFile = publicFile('downloads/Yasser-Al-Saman-CV.pdf');
+export const cvFile = publicFile(`downloads/${editions.full.filename}`);
 export const contactLink = `mailto:${profile.email}`;
 export const otherProfiles = [
   { name: 'إنستغرام', url: 'https://www.instagram.com/i2_8u' },
@@ -44,10 +47,10 @@ export const projects: Project[] = [
     slug: 'network-management',
     title: 'نظام إدارة الشبكات',
     category: 'الشبكات',
-    subtitle: 'مشروع تخرّج الدبلوم · تخصص تطوير الأنظمة والشبكات',
-    summary: 'كان مشروع تخرّجي في دبلوم هندسة البرمجيات نظامًا لإدارة الشبكات. هنا أضعه في سياقه الدراسي، مع رسم تعليمي يشرح كيف يعبر طلب الويب شبكةً أخرى.',
+    subtitle: 'مشروع تخرّج دبلوم هندسة البرمجيات',
+    summary: 'في أكاديمية البرمجة المتقدمة درست التوجيه والتبديل وأمن الشبكات. واختتمت الدبلوم بمشروع يجمع بين إدارة الشبكات وتطوير الأنظمة.',
     role: 'مشروع تخرّج الدبلوم',
-    cvSummary: 'مشروع الدبلوم في تخصص تطوير الأنظمة والشبكات بأكاديمية البرمجة المتقدمة (2023–2024).',
+    cvSummary: 'كان نظام إدارة الشبكات مشروع تخرّجي في تخصص تطوير الأنظمة والشبكات. أشرح في صفحة المشروع، برسم تعليمي مستقل، كيف ينتقل طلب الويب من جهاز المستخدم عبر الموجّه إلى الخادم.',
     stack: [],
     headings: ['عن المشروع', 'ما علاقة الشبكات بدراستي؟', 'ما الذي يعرضه الرسم؟'],
     question: 'اختتمت دبلوم هندسة البرمجيات بمشروع نظام إدارة شبكات متكامل. وهو الجانب من مساري الذي يجمع اهتمامي بالبرمجة واهتمامي بكيفية اتصال الأجهزة.',
@@ -170,7 +173,7 @@ export const training: { group: string; courses: TrainingCourse[] }[] = [
       { name: 'CCNA1 Security', period: '2025' },
       { name: 'CCNA2 Routing & Switching', period: '2025' },
       { name: 'CCNA CyberOps', period: '2023' },
-      { name: ' Cisco CCNA3', period: '2026' },
+      { name: 'Cisco CCNA3', period: '2026' },
       { name: 'Kali Linux Ethical Hacking', period: '2023' },
     ],
   },
