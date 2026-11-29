@@ -5,6 +5,7 @@ import path from 'node:path';
 import editions from '../src/lib/resume-editions.json' with { type: 'json' };
 
 import { basePath as base } from './hosting.mjs';
+import { verifyResumePdf } from './resume-pdf.mjs';
 const root = path.resolve('out');
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -50,8 +51,7 @@ try {
     await page.evaluate(() => document.fonts.ready);
     await page.locator('.resume-sheet img').evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
     const bytes = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true });
-    const count = bytes.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length ?? 0;
-    if (count !== pages) throw Error(`${filename}: expected ${pages} pages, got ${count}`);
+    const count = verifyResumePdf(bytes, { filename, pages });
     const filenamePublic = path.join('public', 'downloads', filename);
     await writeFile(filenamePublic, bytes);
     await copyFile(filenamePublic, path.join(root, 'downloads', filename));

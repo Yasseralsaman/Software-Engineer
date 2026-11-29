@@ -2,6 +2,7 @@ import { copyFile, readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import editions from '../src/lib/resume-editions.json' with { type: 'json' };
 import { basePath } from './hosting.mjs';
+import { verifyResumePdf } from './resume-pdf.mjs';
 
 const root = path.resolve('out');
 const versions = Object.values(editions);
@@ -37,7 +38,13 @@ for (const entry of ['index.html', ...versions.map(({ route }) => route.slice(1)
     throw Error(`Inconsistent contact in ${entry}`);
   portfolioMail = match[1];
 }
-for (const { route, filename } of versions) {
+for (const { route, filename, pages } of versions) {
+  const [release, exported] = await Promise.all([
+    readFile(path.join('public', 'downloads', filename)),
+    readFile(path.join(root, 'downloads', filename)),
+  ]);
+  if (!exported.equals(release)) throw Error(`Export differs from the reviewed PDF: ${filename}`);
+  verifyResumePdf(exported, { filename, pages });
   const html = await readFile(path.join(root, route.slice(1), 'index.html'), 'utf8');
   if (!html.includes(`href="${basePath}/downloads/${filename}"`) || !html.includes('href="https://engyasser066.vercel.app"'))
     throw Error(`Missing PDF or public portfolio contact on ${route}`);
